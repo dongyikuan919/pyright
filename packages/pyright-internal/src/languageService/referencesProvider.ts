@@ -637,8 +637,8 @@ function isVisibleOutside(evaluator: TypeEvaluator, currentUri: Uri, node: NameN
     // So, we also need to determine whether the symbol is declared within an evaluation scope
     // that is within the current file and cannot be imported directly from other modules.
     return declarations.some((decl) => {
-        // If the declaration is outside of this file, a global search is needed.
-        if (!decl.uri.equals(currentUri)) {
+        // Declarations outside this file and synthesized module aliases need a global search.
+        if (!decl.uri.equals(currentUri) || (isAliasDeclaration(decl) && !decl.node)) {
             return true;
         }
 
